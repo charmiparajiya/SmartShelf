@@ -37,7 +37,7 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-[#f0efe9] text-gray-800 dark:text-gray-200">
       {/* Hero Section */}
-      <section className="text-center py-16 px-6">
+      <section className="text-center py-8 px-6">
         <motion.h1
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
