@@ -1,3 +1,4 @@
+
 from rest_framework import serializers
 from .models import Book, Category
 
@@ -9,12 +10,12 @@ class CategorySerializer(serializers.ModelSerializer):
 
 class BookSerializer(serializers.ModelSerializer):
     category = serializers.PrimaryKeyRelatedField(queryset=Category.objects.all())
-    image = serializers.ImageField(required=False, allow_null=True)  # ✅ allow file upload
-    pdf = serializers.FileField(required=False, allow_null=True)    # ✅ allow file upload
+    image = serializers.ImageField(required=False, allow_null=True)  # allow file upload
+    pdf = serializers.FileField(required=False, allow_null=True)    # allow file upload
 
     class Meta:
         model = Book
-        fields = ["id", "title", "author", "category", "image", "pdf", "uploaded_at"]
+        fields = ["id", "title", "author", "category", "image", "pdf", "uploaded_at"]  
 
     def to_representation(self, instance):
         """Customize output to return full URLs for image & pdf"""
@@ -40,5 +41,3 @@ class BookSerializer(serializers.ModelSerializer):
             rep["pdf"] = None
 
         return rep
-
-

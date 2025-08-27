@@ -38,7 +38,7 @@ def auto_delete_old_file_on_change(sender, instance, **kwargs):
             os.remove(old_file.path)
 
 
-# 🗑 Delete PDF when book is deleted
+# 🗑 Delete PDF & image when book is deleted
 @receiver(models.signals.post_delete, sender=Book)
 def auto_delete_file_on_delete(sender, instance, **kwargs):
     if instance.pdf and os.path.isfile(instance.pdf.path):

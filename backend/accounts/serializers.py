@@ -5,7 +5,9 @@ from rest_framework import serializers
 from django.contrib.auth.models import User
 from .models import Profile, ReadingHistory, BookmarkedBook
 from books.serializers import BookSerializer
-
+from rest_framework import serializers
+from .models import ContactMessage
+from .models import ReadingProgress
 
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, required=True, validators=[validate_password])
@@ -62,24 +64,17 @@ class BookmarkedBookSerializer(serializers.ModelSerializer):
 
 
 
-
-
-from rest_framework import serializers
-from .models import ContactMessage
-
 class ContactMessageSerializer(serializers.ModelSerializer):
     class Meta:
         model = ContactMessage
         fields = "__all__"
 
 
-from rest_framework import serializers
-from .models import ReadingProgress
-from books.serializers import BookSerializer   # ✅ Make sure this is imported
+
 
 class ReadingProgressSerializer(serializers.ModelSerializer):
     book = BookSerializer()
-    progress_percent = serializers.FloatField(read_only=True)  # ✅ no source
+    progress_percent = serializers.FloatField(read_only=True)  
 
     class Meta:
         model = ReadingProgress

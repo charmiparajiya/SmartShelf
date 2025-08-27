@@ -74,7 +74,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex gap-6 items-center text-sm font-medium">
+        <div className="hidden md:flex gap-6 items-center text-lg font-medium">
           {menuItems}
         </div>
 

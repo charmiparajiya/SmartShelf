@@ -67,7 +67,7 @@ def get_profile(request):
         "profile": ProfileSerializer(profile).data,
         "reading_history": ReadingHistorySerializer(history, many=True).data,
         "bookmarks": BookmarkedBookSerializer(bookmarks, many=True).data,
-        "is_superuser": request.user.is_superuser   # ✅ added
+        "is_superuser": request.user.is_superuser   # added
     })
 
 @api_view(["PUT"])
@@ -208,8 +208,6 @@ def get_reading_progress(request):
 def get_book_progress(request, book_id):
     try:
         prog = ReadingProgress.objects.get(user=request.user, book_id=book_id)
-        # serializer = ReadingProgressSerializer(prog, context={'request': request})
         return JsonResponse({"current_page": prog.current_page})
     except ReadingProgress.DoesNotExist:
-        # return Response({"message": "No progress yet"}, status=404)
         return JsonResponse({"current_page": None})
